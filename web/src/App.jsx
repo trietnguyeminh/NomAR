@@ -8,7 +8,8 @@ import {
 } from './lib/camera.js'
 
 // URL mặc định lấy từ biến môi trường build (không commit URL tunnel). Xem web/.env.example.
-const DEFAULT_API = import.meta.env.VITE_DEFAULT_API_URL ?? ''
+const DEFAULT_API = import.meta.env.VITE_NOMAR_SAME_ORIGIN === '1' ? window.location.origin : (import.meta.env.VITE_DEFAULT_API_URL ?? '')
+const DEFAULT_PROFILE = ['baseline', 'plaque', 'book'].includes(import.meta.env.VITE_NOMAR_DEFAULT_PROFILE) ? import.meta.env.VITE_NOMAR_DEFAULT_PROFILE : 'baseline'
 const MAX_SIDE_OPTIONS = [640, 960, 1280, 0] // 0 = giữ kích thước gốc
 
 function makeFrame(cap, source, id) {
@@ -23,7 +24,7 @@ export default function App() {
   const [mode, setMode] = useState('snapshot')   // 'snapshot' (ổn định, baseline) | 'live' (P1 thử nghiệm)
   const [serverInfo, setServerInfo] = useState(null)
   const [huong, setHuong] = useState('phai_sang_trai')
-  const [profile, setProfile] = useState('baseline')
+  const [profile, setProfile] = useState(DEFAULT_PROFILE)
   const [maxSide, setMaxSide] = useState(0)
   const [facing, setFacing] = useState('environment')
   const [cam, setCam] = useState({ state: 'off', message: '' })
