@@ -1,0 +1,239 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nôm AR · Tách chữ và đối chiếu hai mô hình</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1120px;background:#f2f3eb;color:#183b34;font:16px/1.58 system-ui}header,article,section{padding:24px;background:#fff;border-radius:14px;margin:16px 0;overflow-wrap:anywhere}header{background:#113c34;color:white}h1,h2,h3{font-family:Georgia,serif;line-height:1.24}h1{font-size:clamp(30px,4vw,50px);margin:18px 0}h2,h3{margin:10px 0;font-size:26px}header a{color:#ffe5ad}strong,.miss{color:#974521}.pass,a,summary{color:#006755}.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:10px 9px;border-bottom:1px solid #dce6de}td:first-child,th:first-child{text-align:left}th{background:#eff5f0}small{color:#536a66}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.grid div{border-top:1px solid #c6d4cc;padding-top:10px}b{font-size:19px;font-weight:600}summary{cursor:pointer;font-weight:650}@media(max-width:710px){.grid{display:block}article,section,header{padding:15px}}@media print{article{break-inside:avoid}}
+</style>
+<header>NÔM AR &nbsp; / &nbsp; OCR ẢNH TĨNH &nbsp; / &nbsp; 17.12.2026
+<h1>Đọc đúng trọn dòng ở 35/73 ảnh, tăng 2 ảnh so với fork cũ</h1><p>Repo gốc đúng 7 dòng, fork cũ đúng 33. Phần lớn khác biệt đến từ việc lấy riêng hoành phi. Tách chữ giúp sửa hai dòng đã dùng trong phát triển. Trên 4 ảnh chùa Thập Tháp tìm sau khi chốt quy tắc, hai fork trả kết quả giống nhau.</p><a href="#new">Từng ảnh mới</a> · <a href="#old">Ảnh cũ có thay đổi</a> · <a href="#method">Cách đo</a></header>
+<section><h2>Kiểm tra sau khi chốt · chùa Thập Tháp</h2><small>4 ảnh · 16 chữ tham chiếu</small><div class="scroll"><table>
+ <tr><th>Phiên bản</th><th>Đúng dòng</th><th>Lỗi toàn chuỗi</th><th>Lỗi đoạn</th><th>Lỗi đoạn / số chữ</th><th>Lỗi đoạn quy đổi</th></tr><tr><td>Gốc · PP-OCRv5 Server</td><td>1/4</td><td>27</td><td>5</td><td>31.2%</td><td>4</td></tr><tr><td>Fork · 64126cba</td><td>1/4</td><td>8</td><td>8</td><td>50.0%</td><td>7</td></tr><tr><td>Tách và kết hợp chữ</td><td>1/4</td><td>8</td><td>8</td><td>50.0%</td><td>7</td></tr></table></div>
+ <p>2 ảnh đủ điều kiện tách, tổng 8 ô. Hai mô hình đọc lại 0 ô, đổi 0 chữ. So với fork cũ, 0 ảnh giảm lỗi đoạn và 0 ảnh tăng lỗi đoạn.</p></section><section><h2>Ảnh mới dùng trong phát triển · 7 chùa</h2><small>8 ảnh · 31 chữ tham chiếu</small><div class="scroll"><table>
+ <tr><th>Phiên bản</th><th>Đúng dòng</th><th>Lỗi toàn chuỗi</th><th>Lỗi đoạn</th><th>Lỗi đoạn / số chữ</th><th>Lỗi đoạn quy đổi</th></tr><tr><td>Gốc · PP-OCRv5 Server</td><td>0/8</td><td>144</td><td>9</td><td>29.0%</td><td>2</td></tr><tr><td>Fork · 64126cba</td><td>2/8</td><td>27</td><td>8</td><td>25.8%</td><td>2</td></tr><tr><td>Tách và kết hợp chữ</td><td>3/8</td><td>26</td><td>7</td><td>22.6%</td><td>1</td></tr></table></div>
+ <p>7 ảnh đủ điều kiện tách, tổng 27 ô. Hai mô hình đọc lại 7 ô, đổi 1 chữ. So với fork cũ, 1 ảnh giảm lỗi đoạn và 0 ảnh tăng lỗi đoạn.</p></section><section><h2>Bộ ảnh cũ · 4 đợt kiểm thử</h2><small>61 ảnh · 229 chữ tham chiếu</small><div class="scroll"><table>
+ <tr><th>Phiên bản</th><th>Đúng dòng</th><th>Lỗi toàn chuỗi</th><th>Lỗi đoạn</th><th>Lỗi đoạn / số chữ</th><th>Lỗi đoạn quy đổi</th></tr><tr><td>Gốc · PP-OCRv5 Server</td><td>6/61</td><td>1109</td><td>61</td><td>26.6%</td><td>43</td></tr><tr><td>Fork · 64126cba</td><td>30/61</td><td>212</td><td>66</td><td>28.8%</td><td>59</td></tr><tr><td>Tách và kết hợp chữ</td><td>31/61</td><td>211</td><td>65</td><td>28.4%</td><td>59</td></tr></table></div>
+ <p>49 ảnh đủ điều kiện tách, tổng 181 ô. Hai mô hình đọc lại 39 ô, đổi 2 chữ. So với fork cũ, 1 ảnh giảm lỗi đoạn và 0 ảnh tăng lỗi đoạn.</p></section>
+<section id="method"><h2>Phương pháp và giới hạn</h2>
+<p><a href="https://github.com/trietnguyeminh/NomAR/tree/7cbca1567bb4ab6dae1f376cf7af643a60652505">Repo gốc 7cbca15</a> dùng PaddleOCR V5 Server trên CPU. Fork 64126cba dùng V5 Mobile hỗ trợ chọn vùng, V6 Medium đọc dòng và V5 Server đối chiếu khi cần. Bản mới dùng thêm phép tách theo mật độ cạnh ảnh. Chỉ xét dòng ngang 3–8 chữ Hán hợp lệ. Với ô chưa chắc hoặc có bất đồng, hai mô hình đọc riêng ảnh cắt. Chỉ thay khi cả hai mô hình có bằng chứng ủng hộ và ít nhất một lượt đọc riêng ủng hộ. Nếu cả hai ô xác nhận cùng một dạng phồn thể tương ứng theo OpenCC, có thể ưu tiên dạng đã quan sát mà không cần hơn 0,10 điểm. Không truyền đáp án, vị trí hay khung tay cho API.</p>
+<p>Cùng tệp JPEG do camera.js gốc tạo, cạnh dài tối đa 1280 px. So khớp SHA-256 và chiều đọc. Chạy lại hai fork trên 61 ảnh cũ, tái sử dụng JSON gốc đã kiểm tra. 12 ảnh mới được chạy qua cả ba bản trên CPU, không mock. Ảnh mới khác 658 mã tệp đã kiểm tra. Một số ảnh cũ chụp cùng hiện vật. Không xem các góc chụp này là mẫu độc lập. 12 ảnh mới lấy từ Giác Ngộ, do người thực hiện chọn và phiên đọc, chưa được chuyên gia xác nhận. Không suy rộng sang chữ Nôm hiếm, chữ dọc hay AR trực tiếp.</p>
+<p>Đúng dòng yêu cầu toàn chuỗi Unicode trùng nhãn. Lỗi toàn chuỗi dùng khoảng cách Levenshtein, tính cả chữ thừa. Lỗi đoạn lấy khoảng cách nhỏ nhất giữa nhãn và một đoạn con liên tiếp, có thể vô tình khớp chữ ở dòng khác. Đây là phép đo có tham chiếu đáp án sau suy luận, không phải độ chính xác theo vị trí. Cột cuối tính lại lỗi đoạn sau OpenCC t2s. ∅ là kết quả rỗng. Điểm từng mô hình chưa hiệu chuẩn.</p>
+<p>Tổng 276 chữ. Số lỗi đoạn của gốc, fork cũ và bản mới lần lượt là 75, 82 và 80. Gốc thường trả nhiều dòng, nên phép tìm đoạn tốt nhất có lợi cho gốc. Chưa có bằng chứng nhận dạng từng chữ tốt hơn gốc trên ảnh độc lập. Chiều đọc được cung cấp trước. Trong 8 ảnh phát triển, trước khi nới điều kiện cho hai lượt đọc dòng yếu ở Huê Nghiêm, bản tách chữ chỉ đúng 2/8 như fork cũ. Bốn ảnh kiểm tra cuối cùng cùng một chùa nên chưa đủ để kết luận khả năng khái quát.</p></section><h2 id="new">01 · 12 ảnh mới</h2><article id="glyph-211001"><small>glyph-211001 · Phải sang trái &nbsp; <a href="https://giacngo.vn/dau-xua-thap-thap-di-da-post73439.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/nfzyryrfjpy/2024_10_15/paq-7243-533.jpg.webp">Xem ảnh</a></small>
+ <h3>Thập Tháp · tên chùa &nbsp; <strong>十塔彌陀寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 4 lỗi đoạn</small><br><b class="miss">寺陀彌塔十锈险</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">寺陀彌塔士</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">寺陀彌塔士</b></div></div>
+ <p>Ảnh nghiêng, thứ tự bị đảo. Hai fork còn nhầm 十 với 士.</p></article><article id="glyph-211005"><small>glyph-211005 · Phải sang trái &nbsp; <a href="https://giacngo.vn/dau-xua-thap-thap-di-da-post73439.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/nfzyryrfjpy/2024_10_15/paq-1477-1793.jpg.webp">Xem ảnh</a></small>
+ <h3>Thập Tháp · chính điện &nbsp; <strong>本固枝榮</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">永振本固枝荣奕</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">本固枝荣</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">本固枝荣</b></div></div>
+ <p>Hai fork lọc được chữ hai bên nhưng vẫn trả 荣 thay cho 榮.</p></article><article id="glyph-211007"><small>glyph-211007 · Phải sang trái &nbsp; <a href="https://giacngo.vn/dau-xua-thap-thap-di-da-post73439.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/nfzyryrfjpy/2024_10_15/paq-1491-9253.jpg.webp">Xem ảnh</a></small>
+ <h3>Thập Tháp · đại hùng &nbsp; <strong>大雄殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">大雄殿</b></div><div><small>Fork cũ · 3 lỗi đoạn</small><br><b class="miss">∅</b></div><div><small>Bản mới · 3 lỗi đoạn</small><br><b class="miss">∅</b></div></div>
+ <p>Chỉ repo gốc đọc đúng 大雄殿. Hai fork trả rỗng, không có dòng để tách chữ.</p></article><article id="glyph-211009"><small>glyph-211009 · Phải sang trái &nbsp; <a href="https://giacngo.vn/dau-xua-thap-thap-di-da-post73439.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/nfzyryrfjpy/2024_10_15/paq-1470-5874.jpg.webp">Xem ảnh</a></small>
+ <h3>Thập Tháp · Nguyên Thiều &nbsp; <strong>元韶常照</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">高祖自南来宏法基团永振元韶常照本固枝荣奕菜</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">元韶常照</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">元韶常照</b></div></div>
+ <p>Gốc có đúng cụm chữ trong chuỗi dài. Hai fork trả đúng riêng bốn chữ.</p></article><article id="glyph-202605"><small>glyph-202605 · Phải sang trái &nbsp; <a href="https://m.giacngo.vn/anh-tham-nhung-ngoi-co-tu-tren-100-tuoi-va-cac-tu-vien-duoc-cong-nhan-di-tich-lich-su-tai-tphcm-post74725.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w950/Uploaded/2026/uobkhuo/2025_02_07/2ec657c4bf4b0015595a36-2150-7531.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Phước Tường &nbsp; <strong>父道生成</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">BaoGIACNGO成宝颖赫享父道生成</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">父道生成</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">父道生成</b></div></div>
+ <p>Hai fork lấy đúng bốn chữ và loại bỏ phần chữ ngoài hoành phi.</p></article><article id="glyph-202615"><small>glyph-202615 · Phải sang trái &nbsp; <a href="https://m.giacngo.vn/anh-tham-nhung-ngoi-co-tu-tren-100-tuoi-va-cac-tu-vien-duoc-cong-nhan-di-tich-lich-su-tai-tphcm-post74725.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w950/Uploaded/2026/uobkhuo/2025_02_07/3b1f97a3772cc872913d80-6496-4391.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Thiên Phước &nbsp; <strong>佛光普照</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">BaoGIACNGO王成年仲夏吉造佛光普照天福寺福春恭</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">佛光普照</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">佛光普照</b></div></div>
+ <p>Hai fork cùng đúng nguyên dòng, không cần sửa chữ.</p></article><article id="glyph-202608"><small>glyph-202608 · Phải sang trái &nbsp; <a href="https://m.giacngo.vn/anh-tham-nhung-ngoi-co-tu-tren-100-tuoi-va-cac-tu-vien-duoc-cong-nhan-di-tich-lich-su-tai-tphcm-post74725.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w950/Uploaded/2026/uobkhuo/2025_02_07/cf5c9081820e3d50641f26-8860-3215.jpg.webp">Xem ảnh</a></small>
+ <h3>Tổ đình Bửu Thạnh &nbsp; <strong>祖庭寶盛</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">BaoGIACNGO安安玉法年件业想频！租庭宝盛是幸成生真心入开门3</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">BaoGIACNGO！租庭宝盛是幸生美心入祥网</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">BaoGIACNGO！租庭宝盛是幸生美心入祥网</b></div></div>
+ <p>Cả hai fork còn lẫn chữ ngoài vùng. 租 khác 祖 và 宝 khác 寶.</p></article><article id="glyph-207202"><small>glyph-207202 · Phải sang trái &nbsp; <a href="https://giacngo.vn/anh-dau-nam-chiem-bai-ngoi-co-tu-tren-300-tuoi-tai-tphcm-post74720.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/estnselxslt/2025_02_07/z6294960966922-5b186ccdc79d909272afa07905a14fdc-4483-6917.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Huê Nghiêm · Thủ Đức &nbsp; <strong>華嚴寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">色年春五吉萃嚴寺弟于脱誠心善</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">華麗寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">華嚴寺</b></div></div>
+ <p>Hai lượt đọc riêng cùng cho 嚴, sửa 華麗寺 thành 華嚴寺. Ảnh này đã dùng để chỉnh quy tắc khi cả hai lượt đọc dòng yếu.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 華 → 華 · V6 華 [0.985] · V5 華 [0.7966]</li><li>Vị trí 2 · 麗 → 嚴 · V6 嚴 [0.8285] · V5 嚴 [0.57]</li></ul></details></article><article id="glyph-209708"><small>glyph-209708 · Phải sang trái &nbsp; <a href="https://giacngo.vn/nhip-mua-xuan-yen-binh-trong-ngoi-co-tu-giua-long-hoi-an-post78775.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/nfzyryrfjpy/2026_02_15/dscf6165-6343-7788.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Viên Giác · Hội An &nbsp; <strong>圓覺寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">BaoGIACNGO治元年吉月旦圆觉寺员戦本社全造</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">圆觉寺</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">圆觉寺</b></div></div>
+ <p>Hai fork giữ giản thể 圆觉 thay cho 圓覺.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 圆 → 圆 · V6 圓 [0.5729] · V5 圆 [0.8886]</li><li>Vị trí 2 · 觉 → 觉 · V6 覺 [0.8898] · V5 觉 [0.851]</li></ul></details></article><article id="glyph-209714"><small>glyph-209714 · Phải sang trái &nbsp; <a href="https://giacngo.vn/nhip-mua-xuan-yen-binh-trong-ngoi-co-tu-giua-long-hoi-an-post78775.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/nfzyryrfjpy/2026_02_15/dscf6184-3134-7403.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Viên Giác · hậu Tổ &nbsp; <strong>豎窮橫遍</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">BaeGIACNGO教猷载行出用随機人法变竖窮横遍</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">豎窮横遍</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">豎窮横遍</b></div></div>
+ <p>Còn khác 横 và 橫.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 豎 → 豎 · V6 豎 [0.9079] · V5 豎 [0.7933]</li><li>Vị trí 4 · 遍 → 遍 · V6 逼 [0.6801] · V5 遍 [0.8541]</li></ul></details></article><article id="glyph-209905"><small>glyph-209905 · Phải sang trái &nbsp; <a href="https://giacngo.vn/di-tich-chua-sung-duc-khong-gian-xanh-thien-giua-long-tpthu-duc-post55155.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w645/Uploaded/2026/uobkhuo/2021_02_25/11-5722.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Sùng Đức &nbsp; <strong>梵宇輝煌</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">##日馆梵宇辉煌</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">梵宇辉煌</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">梵宇辉煌</b></div></div>
+ <p>Hai fork loại được chữ thừa nhưng giữ 辉 thay vì 輝.</p></article><article id="glyph-208300"><small>glyph-208300 · Trái sang phải &nbsp; <a href="https://giacngo.vn/binh-dinh-trang-nghiem-le-khanh-tan-lac-thanh-to-dinh-sac-tu-thien-binh-post75452.html">Bài gốc</a> · <a href="https://image.giacngo.vn/w770/Uploaded/2026/xpcwvolc/2025_04_13/1000006869-5975-2299.jpg.webp">Xem ảnh</a></small>
+ <h3>Chùa Thiên Bình &nbsp; <strong>勅賜天平寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">勅赐天平寺ALNANLCAN</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">勅赐天平寺</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">勅赐天平寺</b></div></div>
+ <p>Đọc đúng hướng trái sang phải, còn khác 赐 và 賜.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 赐 → 赐 · V6 赐 [0.9756] · V5 赐 [0.9562]</li></ul></details></article>
+<h2 id="old">02 · Ảnh cũ thay đổi đầu ra (2)</h2><article id="vn-35037"><small>vn-35037 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>佛日增輝</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">城共吃中进立居风大厦佛日增辉大顺高宣太陽洞照於</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">佛日增辉</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">佛日增輝</b></div></div>
+ <p>Sửa 辉 thành 輝. Khác biệt biến mất nếu quy đổi về giản thể.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 4 · 辉 → 輝 · V6 輝 [0.644] · V5 輝 [0.9609]</li></ul></details></article><article id="review-205802"><small>review-205802 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Linh Thứu · chính điện &nbsp; <strong>大雄寶殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">A法云會轉一心清净光明遍烟十方动御定龙家武笑道场顺境宏闲清净境28靈艺寺大雄寶迎</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">雲鷲寺</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">雪鷲寺</b></div></div>
+ <p>Đổi 雲 sang 雪 trên dòng khác. Cả hai fork đều chọn nhầm hoành phi, vẫn sai cả bốn chữ mục tiêu.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 雲 → 雪 · V6 雪 [0.6448] · V5 雪 [0.5054]</li><li>Vị trí 2 · 鷲 → 鷲 · V6 藝 [0.5433] · V5 囍 [0.2129]</li></ul></details></article>
+<details><summary>Xem 59 ảnh cũ không thay đổi</summary><article id="vn-35036"><small>vn-35036 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>法輪常轉</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">金锡遠振法雨苦蔬于舍法輪常韩MD</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">法輪常轉</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">法輪常轉</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-42002"><small>vn-42002 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Dận &nbsp; <strong>三宝蓮座</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">三宝连座</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">三宝莲座</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">三宝莲座</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 莲 → 莲 · V6 建 [0.3954] · V5 莲 [0.442]</li></ul></details></article><article id="vn-35033"><small>vn-35033 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>大雄寶殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">大雄宝殿</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">大雄寶殿</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">大雄寶殿</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 寶 → 寶 · V6 寶 [0.4791] · V5 寳 [0.3743]</li></ul></details></article><article id="vn-35038"><small>vn-35038 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>智慧弘深</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">智慧弘深</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">智慧弘</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">智慧弘</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-35040"><small>vn-35040 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>慈悲無量</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">慈悲無量</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">您悲無量</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">您悲無量</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 您 → 您 · V6 慈 [0.9608] · V5 德 [0.2073]</li></ul></details></article><article id="vn-1060"><small>vn-1060 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Pháp Hoa &nbsp; <strong>法華海會</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">法华海會</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">法華海會</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">法華海會</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-1064"><small>vn-1064 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Pháp Hoa &nbsp; <strong>天人師</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">意雨足之特茸法天人師華寺</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">天人師</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">天人師</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-38002"><small>vn-38002 · Phải sang trái &nbsp; </small>
+ <h3>Đình Kim Ngân &nbsp; <strong>聖躬萬歲</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">聖躬萬歳812</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">聖躬萬岁</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">聖躬萬岁</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 4 · 岁 → 岁 · V6 歳 [0.2519] · V5 歳 [0.3884]</li></ul></details></article><article id="vn-19196"><small>vn-19196 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Từ Hạnh &nbsp; <strong>祖印重光</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">慈顾宏深继往開来光祖印祖印重光行心高遠传燈续焰振宗风</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">祖印重光</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">祖印重光</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 祖 → 祖 · V6 祖 [0.9983] · V5 祖 [0.9859]</li></ul></details></article><article id="vn-19132"><small>vn-19132 · Trái sang phải &nbsp; </small>
+ <h3>Chùa Huệ Nghiêm &nbsp; <strong>普同寶塔</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">普同寶塔為普同塔留入尿骨老百善男之神位</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">普同寶塔</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">普同寶塔</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-23000"><small>vn-23000 · Phải sang trái &nbsp; </small>
+ <h3>Đình Bình Thới &nbsp; <strong>平泰亭</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">平泰亭DiNH BiNH.THOi1973Slsls泰和黎广业家</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">平泰亭</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">平泰亭</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-29004"><small>vn-29004 · Phải sang trái &nbsp; </small>
+ <h3>Đình Phú Thạnh &nbsp; <strong>富盛亭</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">LEVDUVET199BINH PHU-THANH富威亭HOIQUAN</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">富诚亭</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">富诚亭</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 诚 → 诚 · V6 减 [0.1859] · V5 威 [0.3787]</li></ul></details></article><article id="vn-35034"><small>vn-35034 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>萬德寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">楚城助德寺建应好成之厦萬德寺州明博航城合险事班全程司</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">萬德寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">萬德寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-10020"><small>vn-10020 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Ngọc Hoàng &nbsp; <strong>玉皇殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">路蓬边王皇殿巷遇春光</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">玉皇殿</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">玉皇殿</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-7045"><small>vn-7045 · Phải sang trái &nbsp; </small>
+ <h3>Chùa tại Hà Nội (Viên Giác Môn) &nbsp; <strong>圓覺門</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">AN:SY THUS数得资将店产圆觉門都城游景史停梦</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">圓覺門</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">圓覺門</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 圓 → 圓 · V6 圓 [0.2408] · V5 圆 [0.914]</li><li>Vị trí 2 · 覺 → 覺 · V6 覺 [0.8992] · V5 觉 [0.7277]</li></ul></details></article><article id="vn-8195"><small>vn-8195 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Di Lặc &nbsp; <strong>彌勒寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">佛铺勒寺</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">勒寺</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">勒寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-8145"><small>vn-8145 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Bửu Đà &nbsp; <strong>寶陀寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">4宽陀寺CHUA BUU DA</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">寶陀寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">寶陀寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 寶 → 寶 · V6 寳 [0.4357] · V5 赛 [0.3398]</li></ul></details></article><article id="vn-9032"><small>vn-9032 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Long Thạnh (miếu Quan Thánh) &nbsp; <strong>關聖殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">海门聖殿MIEU QUAN THA氧贯乾坤</b></div><div><small>Fork cũ · 3 lỗi đoạn</small><br><b class="miss">NTHAN</b></div><div><small>Bản mới · 3 lỗi đoạn</small><br><b class="miss">NTHAN</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-4165"><small>vn-4165 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Giác Lâm (miếu) &nbsp; <strong>靈山聖母</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">烫R5里山聖母乐ExxXxxxxXXXX：1965</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">乐爱山型母乐</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">乐爱山型母乐</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="vn-35039"><small>vn-35039 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>智慧弘深</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">智慧弘深</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">智慧弘保</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">智慧弘保</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 慧 → 慧 · V6 慧 [0.9998] · V5 慧 [0.773]</li><li>Vị trí 4 · 保 → 保 · V6 绿 [0.3224] · V5 福 [0.0874]</li></ul></details></article><article id="vn-35042"><small>vn-35042 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>慈悲無量</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">慈悲無量</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">您悲無量</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">您悲無量</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 您 → 您 · V6 慈 [0.8915] · V5 您 [0.6237]</li></ul></details></article><article id="vn-35048"><small>vn-35048 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Đức &nbsp; <strong>大雄寶殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">日增輝大雄寳殿海州城通市中心法輪常轉</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">日增輝</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">日增輝</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 輝 → 輝 · V6 輝 [0.984] · V5 輝 [0.9851]</li></ul></details></article><article id="vn-19194"><small>vn-19194 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Từ Hạnh &nbsp; <strong>祖印重光</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">慈顾宏深继往開来光祖印祖印重老安日光福</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">祖印重先</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">祖印重先</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 祖 → 祖 · V6 租 [0.5541] · V5 祖 [0.2811]</li><li>Vị trí 4 · 先 → 先 · V6 医 [0.2688] · V5 老 [0.2004]</li></ul></details></article><article id="vn-19133"><small>vn-19133 · Trái sang phải &nbsp; </small>
+ <h3>Chùa Huệ Nghiêm &nbsp; <strong>普同寶塔</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">普同寶塔為骨老普同塔留入善男之神位</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">普同寶塔</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">普同寶塔</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 普 → 普 · V6 晋 [0.8288] · V5 普 [0.8779]</li></ul></details></article><article id="vn-10008"><small>vn-10008 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Ngọc Hoàng &nbsp; <strong>玉皇殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">修贵文意佳兴家年福海寺CHUA PHUOCHIAI王皇殿</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">玉皇殿</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">玉皇殿</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 玉 → 玉 · V6 王 [0.7017] · V5 玉 [0.473]</li></ul></details></article><article id="hybrid-1062"><small>hybrid-1062 · Phải sang trái &nbsp; </small>
+ <h3>Pháp Hoa &nbsp; <strong>天人師</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">城平今财大大兴华海會天人師</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">天人師</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">天人師</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="hybrid-4164"><small>hybrid-4164 · Phải sang trái &nbsp; </small>
+ <h3>Giác Lâm &nbsp; <strong>靈山聖母</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">坊5靈山聖母51965ExXxXxXxxXXXXX科</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">乐雪山型母乐</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">乐雪山型母乐</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="hybrid-8194"><small>hybrid-8194 · Phải sang trái &nbsp; </small>
+ <h3>Di Lặc &nbsp; <strong>彌勒寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">彌勒寺佛</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">彌勒寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">彌勒寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 彌 → 彌 · V6 蒲 [0.3552] · V5 铺 [0.3021]</li></ul></details></article><article id="hybrid-23002"><small>hybrid-23002 · Phải sang trái &nbsp; </small>
+ <h3>Bình Thới &nbsp; <strong>平泰亭</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">平泰亭DiNH BiNH.THOi1973泰和黎杰豐</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">平泰亭</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">平泰亭</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 泰 → 泰 · V6 泰 [0.9943] · V5 泰 [0.9244]</li><li>Vị trí 3 · 亭 → 亭 · V6 亭 [0.9995] · V5 亭 [0.9956]</li></ul></details></article><article id="hybrid-35049"><small>hybrid-35049 · Phải sang trái &nbsp; </small>
+ <h3>Vạn Đức &nbsp; <strong>大雄寶殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">佛日增輝圳国家有大雄宝殿P医送城中心法輪常轉</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">大雄贤殿</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">大雄贤殿</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 贤 → 贤 · V6 寳 [0.5059] · V5 寳 [0.4018]</li></ul></details></article><article id="hybrid-8147"><small>hybrid-8147 · Phải sang trái &nbsp; </small>
+ <h3>Bửu Đà &nbsp; <strong>寶陀寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">宝陀寺NOE TON NONEMVUNLONG XONGIIti mY,</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">宝寺NO TON NGNENTir Mir, iN B)</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">宝寺NO TON NGNENTir Mir, iN B)</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-200600"><small>newsite-200600 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Sắc tứ Từ Ân &nbsp; <strong>國恩啟祥寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">园思啟祥寺祥氏修纳</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">國恩啟祥寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">國恩啟祥寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 啟 → 啟 · V6 效 [0.4231] · V5 放 [0.7969]</li></ul></details></article><article id="newsite-200514"><small>newsite-200514 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Phước Linh &nbsp; <strong>萬德慈容</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">萬德慈容</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">萬德慈容</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">萬德慈容</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-200516"><small>newsite-200516 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Phước Linh &nbsp; <strong>祖印重光</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 3 lỗi đoạn</small><br><b class="miss">祖外西</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">∅</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">∅</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-58003"><small>newsite-58003 · Phải sang trái &nbsp; </small>
+ <h3>Đình Mỹ Phước &nbsp; <strong>美福亭</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">TrungDany photographyDAEKBAONGUNVENT享美蒙九龍前粥笑福亭阳CA DIH THAN MYPHUOC2福做三道後山喜</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">TrungDany photographyNGDAILY VESOKIN TEETBAONGUBAO山美象九龙新福微三普楼山套</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">TrungDany photographyNGDAILY VESOKIN TEETBAONGUBAO山美象九龙新福微三普楼山套</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-58021"><small>newsite-58021 · Phải sang trái &nbsp; </small>
+ <h3>Đình thần Dương Đông &nbsp; <strong>亭神揚東</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 3 lỗi đoạn</small><br><b class="miss">DINHTHAN学神扬东DUONG.DONG</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">亭神揚東</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">亭神揚東</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 亭 → 亭 · V6 亭 [0.953] · V5 平 [0.2]</li><li>Vị trí 3 · 揚 → 揚 · V6 揚 [0.203] · V5 福 [0.1128]</li></ul></details></article><article id="newsite-200603"><small>newsite-200603 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Sắc tứ Từ Ân &nbsp; <strong>國恩啟祥寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="pass">國恩啟祥寺</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">國恩啟祥寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">國恩啟祥寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-200515"><small>newsite-200515 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Phước Linh &nbsp; <strong>萬德慈容</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">萬德慈容THICH CA MAU NI PHAT</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">萬德慈容</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">萬德慈容</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-200517"><small>newsite-200517 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Phước Linh &nbsp; <strong>祖印重光</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 4 lỗi đoạn</small><br><b class="miss">HCUCLACCHUVITO SU芳</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">HCUC LACCHU VI Tó sU芳</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">HCUC LACCHU VI Tó sU芳</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-200602"><small>newsite-200602 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Sắc tứ Từ Ân &nbsp; <strong>國恩啟祥寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 4 lỗi đoạn</small><br><b class="miss">馆思饭祥香</b></div><div><small>Fork cũ · 5 lỗi đoạn</small><br><b class="miss">∅</b></div><div><small>Bản mới · 5 lỗi đoạn</small><br><b class="miss">∅</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-103025"><small>newsite-103025 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Vạn Phước · Bình Tân &nbsp; <strong>萬福寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">慧智萬花開墨上现金三十二相tik-oli萬福寺福赛光中呈五八十九年悲慈</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">萬福寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">萬福寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-203000"><small>newsite-203000 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Châu Lâm &nbsp; <strong>珠林寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">收珠林寺</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">珠林寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">珠林寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-203104"><small>newsite-203104 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Giác Thế &nbsp; <strong>覺世寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">Chua Jue饼日曾烨觉世寺法輪常转</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">覺世寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">覺世寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-203500"><small>newsite-203500 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Diệu Đế · hiên &nbsp; <strong>妙諦國寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 3 lỗi đoạn</small><br><b class="miss">粉辣国寺崇信就的果而悬线福</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">凌</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">凌</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-213500"><small>newsite-213500 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Diệu Đế · nội điện &nbsp; <strong>無上法王</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 4 lỗi đoạn</small><br><b class="miss">建立梵宫利人接物開發菩提儿而化萬類動中能静得渍净百川净扣翠垢垢内能净酸炒明心风揚抄筛修仁行善弘施方便力以覺悟群生Co3</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">业烤宮利人接物開發菩提心而化通万加勤中龙得渍净扣炒济修仁行善弘施方便力以覺悟耕生</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">业烤宮利人接物開發菩提心而化通万加勤中龙得渍净扣炒济修仁行善弘施方便力以覺悟耕生</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-213702"><small>newsite-213702 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Quốc Ân &nbsp; <strong>國恩寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">堂驾富峰國恩寺</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">國思寺</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">國思寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 思 → 思 · V6 恩 [0.5151] · V5 恩 [0.5041]</li></ul></details></article><article id="newsite-106040"><small>newsite-106040 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Thiên Trù · Hương Sơn &nbsp; <strong>香天寶刹</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">香天寶刹天厨专古香埋</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">香天寶刹</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">香天寶刹</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 4 · 刹 → 刹 · V6 刹 [0.9943] · V5 刹 [0.9944]</li></ul></details></article><article id="newsite-216503"><small>newsite-216503 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Bảo Ân &nbsp; <strong>南無佛陀耶</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">Chua Hue南無逹摩耶南無佛陀耶南無僧伽耶</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">南無佛陀耶</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">南無佛陀耶</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="newsite-95025"><small>newsite-95025 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Thần Quang · Ngũ Xã &nbsp; <strong>戒定慧</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 0 lỗi đoạn</small><br><b class="miss">昇龍城内神光寺CHUA戒定慧44 PHO NGU XATHAN QUANG萬古名留映#06/01/200911:24am</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">戒定慧</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">戒定慧</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 戒 → 戒 · V6 戒 [0.8801] · V5 戒 [0.7758]</li></ul></details></article><article id="newsite-215100"><small>newsite-215100 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Thánh Duyên &nbsp; <strong>聖緣寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">佛日增辉。如藏风光投如迎聖缘寺+</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">聖緣寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">聖緣寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 緣 → 緣 · V6 缘 [0.6625] · V5 缘生 [0.9448, 0.2905]</li></ul></details></article><article id="review-200003"><small>review-200003 · Phải sang trái &nbsp; </small>
+ <h3>Đình Thông Tây Hội &nbsp; <strong>國泰民康</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">農整神生糕后IENTHUC国东民康36S聖座集</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">國东民康</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">國东民康</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 國 → 國 · V6 國 [0.9318] · V5 國 [0.4377]</li><li>Vị trí 2 · 东 → 东 · V6 泰 [0.5073] · V5 东 [0.9162]</li></ul></details></article><article id="review-200700"><small>review-200700 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Minh Thiện &nbsp; <strong>明善古寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">佛日增辉明美古寺法輪常轉汉</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">法輪常轉</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">法輪常轉</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="review-201409"><small>review-201409 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Bác Ái &nbsp; <strong>敕賜博愛寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">GIACNGO三罗李y保大博爱敕赐博爱寺8加</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">敕賜博愛寺</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">敕賜博愛寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="review-202700"><small>review-202700 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Quang Đức · Đức Bưu &nbsp; <strong>世尊寶殿</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">欢武丁作嘉平月业尊宝殿国三慈济道人出道e</b></div><div><small>Fork cũ · 0 lỗi đoạn</small><br><b class="pass">世尊寶殿</b></div><div><small>Bản mới · 0 lỗi đoạn</small><br><b class="pass">世尊寶殿</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 1 · 世 → 世 · V6 垂 [0.4086] · V5 垂 [0.5325]</li></ul></details></article><article id="review-202100"><small>review-202100 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Bộc &nbsp; <strong>天福寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">福佛道多景如吉照海风形南極大地动法水西西性水真空福水更增千天液福胜發普夜群生開觉路金花财生平VA CACPHATTU天福老金为安举玉中利物风送通将寺山仍考线重峰</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">天福智</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">天福智</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 智 → 智 · V6 考 [0.3112] · V5 驾 [0.1947]</li></ul></details></article><article id="review-201000"><small>review-201000 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Trấn Quốc &nbsp; <strong>鎮國古寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 2 lỗi đoạn</small><br><b class="miss">八提衣炒慈悲路吉名盖县西湖光北:镇园古寺越南个海质芳耀来土振祥间方便門</b></div><div><small>Fork cũ · 2 lỗi đoạn</small><br><b class="miss">镇国古寺</b></div><div><small>Bản mới · 2 lỗi đoạn</small><br><b class="miss">镇国古寺</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 国 → 国 · V6 国 [0.5546] · V5 圆 [0.4341]</li></ul></details></article><article id="review-205106"><small>review-205106 · Phải sang trái &nbsp; </small>
+ <h3>Đình Chèm &nbsp; <strong>威振華夷</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">威振莓夷国t包tO三#</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">威振基夷</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">威振基夷</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 3 · 基 → 基 · V6 燕 [0.3811] · V5 喜 [0.2423]</li><li>Vị trí 4 · 夷 → 夷 · V6 爽 [0.6991] · V5 夷 [0.9522]</li></ul></details></article><article id="review-205801"><small>review-205801 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Linh Thứu · cổng &nbsp; <strong>靈鷲古寺</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 3 lỗi đoạn</small><br><b class="miss">PL8-DLS福北电运调彩成美光青线安销复滑询费中百心宝艺吉寺朝萬火拼洪出出进厨花记1来剪州季儿进进学通PL.2559DL.2015</b></div><div><small>Fork cũ · 4 lỗi đoạn</small><br><b class="miss">PL.205</b></div><div><small>Bản mới · 4 lỗi đoạn</small><br><b class="miss">PL.205</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p></article><article id="review-204200"><small>review-204200 · Phải sang trái &nbsp; </small>
+ <h3>Chùa Diệu Đức &nbsp; <strong>佛學尼院妙德</strong></h3>
+ <div class="grid"><div><small>Repo gốc · 1 lỗi đoạn</small><br><b class="miss">ViENDIeUDUC佛学尼院妙德芙PRATHOC</b></div><div><small>Fork cũ · 1 lỗi đoạn</small><br><b class="miss">佛学尼院妙德</b></div><div><small>Bản mới · 1 lỗi đoạn</small><br><b class="miss">佛学尼院妙德</b></div></div>
+ <p>Giữ nguyên kết quả của fork cũ.</p><details><summary>Bằng chứng ở từng ô</summary><ul><li>Vị trí 2 · 学 → 学 · V6 佛 [1.0] · V5 佛 [0.9993]</li></ul></details></article></details></html>

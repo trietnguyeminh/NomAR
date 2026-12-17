@@ -30,6 +30,18 @@ def la_han(ch):
     return any(lo <= cp <= hi for lo, hi in _KHOI_HAN)
 
 
+def prominent_box(boxes):
+    """Choose a horizontal Han line by polygon area per character, in image pixels."""
+    def size(box):
+        points = box["points"]
+        double_area = sum(a[0]*b[1] - b[0]*a[1] for a,b in zip(points, points[1:]+points[:1]))
+        return abs(double_area) / (2 * len(box["doc_text"]))
+
+    eligible = [b for b in boxes if not b["doc"] and 3 <= len(b["doc_text"]) <= 8
+                and all(map(la_han, b["doc_text"])) and size(b) > 0]
+    return max(eligible, key=size, default=None)
+
+
 def phan_lon_la_han(chuoi, nguong=0.5):
     """True nếu hơn `nguong` số ký tự không phải khoảng trắng là chữ Hán."""
     ky_tu = [c for c in chuoi if not c.isspace()]

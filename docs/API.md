@@ -97,3 +97,19 @@ Nguồn Unihan `kVietnamese`, lấy **âm đầu tiên**; giản thể→phồn 
 ## Đồng thời
 
 Mỗi process serialize `backend.predict` bằng một `threading.Lock`. Không có bảo đảm gì giữa nhiều process/worker; chạy một worker.
+
+## Đọc một vùng trong ảnh tĩnh
+
+POST `/ocr?mode=precision&huong=phai_sang_trai&roi=20,10,280,90`. Tham số roi tùy chọn gồm bốn số nguyên trái, trên, phải, dưới trong ảnh tải lên sau khi xoay EXIF, tính theo pixel. Mép phải và dưới không thuộc vùng. Kích thước nhỏ nhất là 24 × 16. Trả 422 nếu khung không hợp lệ. Payload vẫn là ảnh đầy đủ. Phản hồi có roi khi đã áp dụng, giữ image_width và image_height của cả ảnh, trả points, cx, cy và glyphs trong hệ tọa độ toàn ảnh.
+
+Trong hai chế độ plaque và precision, khi bộ tách nét không chọn được hàng, máy chủ thử chọn hộp ngang 3–8 chữ Hán. Trạng thái plaque.status bằng ocr_box cho biết dùng một hộp, detected_boxes là tổng số hộp và fallback_reason lưu lý do chuyển bước. Trường hợp này chỉ có một lần đọc theo hộp, không có candidates hoặc review. Nếu không có hộp phù hợp thì giữ no_line hoặc weak_read cùng toàn bộ kết quả vùng ảnh. Chế độ full không lọc hộp.
+
+## Đối chiếu ký tự
+
+Chế độ `mode=ensemble` dùng cùng ảnh, tham số roi và hướng đọc như precision. Xem `/info` để kiểm tra cờ ensemble. Thiếu trọng số trả 422. Khi đã đối chiếu, plaque.status bằng voted. plaque.ensemble chứa base_text, base_status, reads (tên mô hình, biến thể, văn bản và điểm theo thứ tự đọc), scores và reason. Các điểm này là tín hiệu của mô hình, chưa hiệu chuẩn thành xác suất đúng. Hộp kết hợp có score bằng null. Trường review dùng chỉ số từ 0 theo thứ tự đọc. Trường hợp không có vùng hoặc không đủ bằng chứng, giữ phản hồi cơ sở và đặt plaque.ensemble.reason thành no_region hoặc insufficient_support. API cũ không bị buộc tải thêm trọng số khi chạy.
+
+## Hybrid trên ảnh tĩnh
+
+Gửi mode=hybrid cùng huong và ảnh, có thể thêm roi gồm 4 số của hình chữ nhật hoặc 8 số x,y của tứ giác lồi theo thứ tự trên trái, trên phải, dưới phải, dưới trái. Cần cờ hybrid trong /info. Khi không có vùng, reason là no_region. Khi dòng không hợp lệ và chưa chọn tay, reason là fallback và giữ kết quả cơ sở.
+
+Khi có dòng, plaque.hybrid.reason ghi medium, server hoặc fusion. reads lưu các phương án theo chiều đọc. Nếu có thay đổi tự động, phương án fusion bổ sung giữ nguyên các phương án gốc. Mỗi phần tử segments có index theo thứ tự đọc từ 0, span là khoảng ngang nửa mở theo pixel trên ảnh đã nắn, chiều rộng crop_width. before và after ghi chữ trước và sau đối chiếu. isolated rỗng nếu không đọc lại, nếu có chứa medium và server cùng text và scores. Điểm kết hợp là trung bình điểm hỗ trợ tốt nhất của mỗi mô hình, không phải xác suất. Giao diện có thể xuất thêm selected và automatic_text để phân biệt quyết định của người dùng. Chế độ full giữ hợp đồng cũ.

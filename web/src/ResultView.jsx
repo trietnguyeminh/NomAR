@@ -29,6 +29,8 @@ export default function ResultView({ frame, data, hideNonHan, showLabels, showPi
         aria-label="Khung hình đã chụp kèm vùng chữ nhận dạng"
       >
         <image href={frame.url} x="0" y="0" width={ref.w} height={ref.h} preserveAspectRatio="none" />
+        {data?.roi && <rect x={data.roi[0]} y={data.roi[1]} width={data.roi[2]-data.roi[0]} height={data.roi[3]-data.roi[1]}
+          fill="none" stroke="#ffd64c" strokeWidth="2" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />}
         {boxes.map(({ b, i }) => {
           const pts = b.points.map((p) => p.join(',')).join(' ')
           const label = `${i + 1}. ${b.doc_text}${showPinyin && b.phien_am ? ' – ' + b.phien_am : ''}`

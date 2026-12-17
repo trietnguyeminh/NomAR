@@ -228,6 +228,10 @@ def create_backend(env=None):
     kind = env.get("NOMAR_OCR_BACKEND", "fake").lower()
     if kind == "fake":
         return FakeBackend()
+    if kind == "mobile":
+        from pathlib import Path
+        from .mobile import MobileBackend
+        return MobileBackend(Path(__file__).resolve().parent / "data")
     if kind == "paddle":
         return PaddleBackend(device=env.get("NOMAR_DEVICE", "gpu:0"))
-    raise ValueError(f"NOMAR_OCR_BACKEND không hợp lệ: {kind!r} (dùng 'fake' hoặc 'paddle')")
+    raise ValueError(f"NOMAR_OCR_BACKEND không hợp lệ: {kind!r} (dùng fake, mobile hoặc paddle)")

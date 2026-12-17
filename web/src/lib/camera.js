@@ -60,7 +60,7 @@ export async function captureFrame(video, maxSide) {
 }
 
 // Ảnh upload / từ <input capture>: createImageBitmap với from-image áp dụng EXIF, rồi thu nhỏ.
-export async function frameFromFile(file, maxSide) {
+export async function frameFromFile(file, maxSide, lossless = false) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' })
   const { w, h } = fitWithin(bmp.width, bmp.height, maxSide)
   const canvas = document.createElement('canvas')
@@ -70,7 +70,14 @@ export async function frameFromFile(file, maxSide) {
   const sourceW = bmp.width
   const sourceH = bmp.height
   bmp.close()
-  const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.9))
+  // Preserve fine strokes on small plaques. Canvas strips metadata from uploads.
+  let blob = null
+  if (lossless && w * h <= 2000000) {
+    blob = await new Promise((res) => canvas.toBlob(res, 'image/png'))
+  }
+  if (!blob || blob.size > 9 * 1024 * 1024) {
+    blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', lossless ? 0.96 : 0.9))
+  }
   if (!blob) throw new Error('Không mã hóa được ảnh.')
   return { blob, w, h, sourceW, sourceH }
 }

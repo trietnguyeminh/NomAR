@@ -1,14 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import PlaqueResult from './PlaqueResult.jsx'
+import { RegionChoices, ModelChoices } from './ReviewPanel.jsx'
+import { selectReading } from './lib/review.js'
 import ResultView from './ResultView.jsx'
+import { QuadEditor } from './QuadEditor.jsx'
+import RectEditor from './RegionEditor.jsx'
 import LiveAR from './LiveAR.jsx'
+import Meaning from './Meaning.jsx'
 import { HUONG_OPTIONS, fetchJson, normalizeBase, postFrame } from './lib/api.js'
 import {
   cameraSupport, captureFrame, explainCameraError, frameFromFile, startStream, stopStream,
 } from './lib/camera.js'
 
 // URL mặc định lấy từ biến môi trường build (không commit URL tunnel). Xem web/.env.example.
-const DEFAULT_API = import.meta.env.VITE_DEFAULT_API_URL ?? ''
+const LOCAL = import.meta.env.VITE_LOCAL_DEMO === '1'
+const DEFAULT_API = LOCAL ? window.location.origin : import.meta.env.VITE_DEFAULT_API_URL ?? ''
 const MAX_SIDE_OPTIONS = [640, 960, 1280, 0] // 0 = giữ kích thước gốc
 
 function makeFrame(cap, source, id) {
@@ -21,6 +28,8 @@ function makeFrame(cap, source, id) {
 export default function App() {
   const [apiUrl, setApiUrl] = useState(DEFAULT_API)
   const [mode, setMode] = useState('snapshot')   // 'snapshot' (ổn định, baseline) | 'live' (P1 thử nghiệm)
+  const [profile, setProfile] = useState('hybrid')
+  const RegionEditor = profile === 'hybrid' ? QuadEditor : RectEditor
   const [serverInfo, setServerInfo] = useState(null)
   const [huong, setHuong] = useState('phai_sang_trai')
   const [maxSide, setMaxSide] = useState(1280)
@@ -30,7 +39,10 @@ export default function App() {
   const [frame, setFrame] = useState(null)
   const [pendingFile, setPendingFile] = useState(null)
   const [result, setResult] = useState(null)
-  const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [sending, setBusy] = useState(false)
+  const [preparing, setPreparing] = useState(false)
+  const busy = preparing || sending
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
   const [hideNonHan, setHideNonHan] = useState(false)
@@ -71,6 +83,7 @@ export default function App() {
   }, [])
 
   function replaceFrame(next) {
+    setEditing(false)
     if (frameUrlRef.current) URL.revokeObjectURL(frameUrlRef.current)
     frameUrlRef.current = next ? next.url : null
     setFrame(next)
@@ -132,7 +145,7 @@ export default function App() {
     }
   }
 
-  async function recognize(f) {
+  async function recognize(f, roi) {
     if (busyRef.current) return
     if (!base) {
       setError('Cần nhập URL server.')
@@ -141,12 +154,17 @@ export default function App() {
     busyRef.current = true
     setBusy(true)
     setError('')
-    setResult(null)
+    if (!roi) setResult(null)
     const ctl = new AbortController()
     abortRef.current = ctl
     try {
-      const { data, timings } = await postFrame({ base, huong, blob: f.blob, signal: ctl.signal })
-      setResult({ frameId: f.id, data, timings })
+      const { data, timings } = await postFrame({ base, huong, mode: profile, roi, blob: f.blob, signal: ctl.signal })
+      if (ctl.signal.aborted) return
+      setEditing(false)
+      const automatic = roi && result?.frameId === f.id
+        ? result.automatic ?? (!result.data.roi ? { ...result, data: result.original } : null)
+        : null
+      setResult({ frameId: f.id, data, original: data, timings, profile, huong, automatic })
     } catch (e) {
       setError(e.userMessage || String(e))
     } finally {
@@ -160,38 +178,57 @@ export default function App() {
     if (busyRef.current || !live) return
     setError('')
     try {
+      setPreparing(true)
       const cap = await captureFrame(videoRef.current, maxSide)
+      setPendingFile(null)
       const f = makeFrame(cap, 'camera', ++seqRef.current)
       replaceFrame(f)          // đóng băng đúng frame vừa chụp; chính blob này được gửi đi
       await recognize(f)
     } catch (e) {
       setError(e.message)
+    } finally {
+      setPreparing(false)
     }
   }
 
   async function onPickFile(e, autoRun) {
     const file = e.target.files[0]
     e.target.value = ''
-    if (!file) return
+    if (!file || busy) return
+    setPreparing(true)
+    replaceFrame(null)
+    setPendingFile(null)
     setError('')
     try {
-      const f = makeFrame(await frameFromFile(file, maxSide), autoRun ? 'capture-input' : 'upload', ++seqRef.current)
+      const f = makeFrame(await frameFromFile(file, maxSide, profile !== 'full'), autoRun ? 'capture-input' : 'upload', ++seqRef.current)
       f.maxSideUsed = maxSide
+      f.profileUsed = profile
       setPendingFile(file)
       replaceFrame(f)
       if (autoRun) await recognize(f)
     } catch {
       setError('Không đọc được ảnh đã chọn.')
+    } finally {
+      setPreparing(false)
     }
   }
 
   async function recognizeUpload() {
-    if (!frame) return
+    if (!frame || busy) return
     let f = frame
-    if (pendingFile && frame.maxSideUsed !== maxSide) {   // áp dụng cạnh dài tối đa hiện tại
-      f = makeFrame(await frameFromFile(pendingFile, maxSide), frame.source, ++seqRef.current)
-      f.maxSideUsed = maxSide
-      replaceFrame(f)
+    if (pendingFile && frame.source !== 'camera' && (frame.maxSideUsed !== maxSide || frame.profileUsed !== profile)) {   // áp dụng cạnh dài tối đa hiện tại
+      setPreparing(true)
+      try {
+        f = makeFrame(await frameFromFile(pendingFile, maxSide, profile !== 'full'), frame.source, ++seqRef.current)
+        f.maxSideUsed = maxSide
+        f.profileUsed = profile
+        replaceFrame(f)
+      } catch {
+        setError('Không mã hóa được ảnh. Hãy chọn ảnh lại.')
+        return
+      } finally {
+        setPreparing(false)
+      }
     }
     await recognize(f)
   }
@@ -201,6 +238,7 @@ export default function App() {
   }
 
   function clearResult() {
+    setEditing(false)
     setResult(null)
     setError('')
   }
@@ -217,7 +255,7 @@ export default function App() {
     const payload = {
       exported_at: new Date().toISOString(),
       client: 'NomAR web',
-      request: { huong, max_side: maxSide || 'original', frame_source: frame.source, frame_size: [frame.w, frame.h], frame_bytes: frame.blob.size },
+      request: { huong: result.huong, mode: result.profile, roi: result.data.roi, max_side: maxSide || 'original', frame_source: frame.source, frame_size: [frame.w, frame.h], frame_bytes: frame.blob.size },
       timings: result.timings,
       response: result.data,
     }
@@ -241,7 +279,7 @@ export default function App() {
   const modeSwitch = (
     <div className="row wrap" data-testid="mode-switch">
       <button className={mode === 'snapshot' ? 'primary' : ''} onClick={() => switchMode('snapshot')}>Chụp ảnh (ổn định)</button>
-      <button className={mode === 'live' ? 'primary' : ''} onClick={() => switchMode('live')} data-testid="mode-live">Live AR (thử nghiệm)</button>
+      <button className={mode === 'live' ? 'primary' : ''} disabled={busy} onClick={() => switchMode('live')} data-testid="mode-live">Live AR (thử nghiệm)</button>
     </div>
   )
 
@@ -262,12 +300,27 @@ export default function App() {
     <div className="app">
       <h2>NomAR — AR Hán–Nôm (camera snapshot)</h2>
       {modeSwitch}
-      <p className="hint">Chụp một khung hình → OCR → kết quả được vẽ lên <b>đúng khung hình đã chụp</b>. Không phải theo dõi thời gian thực.</p>
+      <p className="hint">Chọn cách đọc, sau đó chụp hoặc tải ảnh lên. Với hoành phi, giữ đủ hai đầu dòng trong khung hình.</p>
+      <div className="profiles" role="group" aria-label="Cách đọc">
+        {[
+          ['hybrid', 'V6 Medium', 'V5 Server kiểm tra khi chưa chắc · Chỉnh 4 góc'],
+          ['full', 'Toàn ảnh', 'Trang sách và nhiều dòng'],
+          ['plaque', 'Hoành phi nhanh', 'Tìm một dòng ngang, đọc 7 cách'],
+          ['precision', 'Hoành phi đọc kỹ', 'Thêm lượt kiểm tra bằng mô hình lớn'],
+          ['ensemble', 'Đối chiếu từng chữ', 'Kết hợp PP-OCRv5 và hai mô hình v6'],
+        ].map(([id, label, note]) => (
+          <button key={id} type="button" aria-pressed={id === profile} data-testid={'profile-' + id}
+            disabled={busy} onClick={() => { if (profile !== id) { setProfile(id); clearResult() } }}>
+            <b>{label}</b><span>{note}</span>
+          </button>
+        ))}
+      </div>
+      {profile !== 'full' && <p className="hint">Tìm dòng ngang 3–8 chữ. Khi khó tách nét, ứng dụng gợi ý hộp chữ Hán nổi bật. Bạn có thể chỉnh khung và đọc lại.</p>}
 
       <div className="row">
         <input
           className="grow" placeholder="URL server, ví dụ https://xxxx.trycloudflare.com" value={apiUrl}
-          onChange={(e) => setApiUrl(e.target.value)} data-testid="api-url"
+          disabled={busy} onChange={(e) => { setApiUrl(e.target.value); setServerInfo(null); clearResult() }} data-testid="api-url"
         />
         <button onClick={checkServer} data-testid="check-server">Kiểm tra server</button>
       </div>
@@ -284,11 +337,11 @@ export default function App() {
       {note && <p>{note}</p>}
 
       <div className="row wrap">
-        <select value={huong} onChange={(e) => setHuong(e.target.value)} aria-label="Hướng đọc">
+        <select value={huong} disabled={busy} onChange={(e) => { setHuong(e.target.value); clearResult() }} aria-label="Hướng đọc">
           {HUONG_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
         <label>Cạnh dài tối đa{' '}
-          <select value={maxSide} onChange={(e) => setMaxSide(Number(e.target.value))} data-testid="max-side">
+          <select value={maxSide} disabled={busy} onChange={(e) => { setMaxSide(Number(e.target.value)); clearResult() }} data-testid="max-side">
             {MAX_SIDE_OPTIONS.map((v) => <option key={v} value={v}>{v || 'gốc'}</option>)}
           </select>
         </label>
@@ -302,27 +355,26 @@ export default function App() {
 
       <div className="row wrap">
         {!live
-          ? <button onClick={() => startCamera()} disabled={cam.state === 'starting'} data-testid="camera-on">Bật camera</button>
+          ? <button onClick={() => startCamera()} disabled={busy || cam.state === 'starting'} data-testid="camera-on">Bật camera</button>
           : <button onClick={stopCamera} data-testid="camera-off">Tắt camera</button>}
         {frame
-          ? <button onClick={backToCamera} data-testid="next-frame">
+          ? <button disabled={preparing} onClick={backToCamera} data-testid="next-frame">
               {live ? 'Chụp tiếp (quay lại camera)' : 'Bỏ khung này'}
             </button>
           : <button className="primary" onClick={captureAndRecognize} disabled={!live || busy} data-testid="capture">Chụp và nhận dạng</button>}
-        {busy && <button onClick={cancel} data-testid="cancel">Hủy</button>}
-        {shown && <button onClick={clearResult} data-testid="clear">Xóa kết quả</button>}
-        {shown && <button onClick={exportJson} data-testid="export">Xuất JSON</button>}
+        {sending && <button onClick={cancel} data-testid="cancel">Hủy</button>}
+        {shown && !editing && <button onClick={clearResult} data-testid="clear">Xóa kết quả</button>}
+        {shown && !editing && <button onClick={exportJson} data-testid="export">Xuất JSON</button>}
       </div>
 
       <div className="row wrap">
         <label className="file">Tải ảnh lên
-          <input type="file" accept="image/*" onChange={(e) => onPickFile(e, false)} data-testid="upload" />
+          <input type="file" disabled={busy} accept="image/*" onChange={(e) => onPickFile(e, false)} data-testid="upload" />
         </label>
         <label className="file">Chụp bằng ứng dụng camera (di động)
-          <input type="file" accept="image/*" capture="environment" onChange={(e) => onPickFile(e, true)} data-testid="capture-input" />
+          <input type="file" disabled={busy} accept="image/*" capture="environment" onChange={(e) => onPickFile(e, true)} data-testid="capture-input" />
         </label>
-        {frame && !live && !busy && !shown && <button className="primary" onClick={recognizeUpload} data-testid="recognize">Nhận dạng</button>}
-        {frame && live && !busy && !shown && <button className="primary" onClick={recognizeUpload} data-testid="recognize">Nhận dạng khung này</button>}
+        {frame && !editing && !busy && !shown && <button className="primary" onClick={recognizeUpload} data-testid="recognize">{live ? 'Nhận dạng khung này' : 'Nhận dạng'}</button>}
       </div>
 
       <p className="status" data-testid="camera-status">
@@ -334,13 +386,37 @@ export default function App() {
       {error && <p className="error" role="alert" data-testid="error">❌ {error}</p>}
       {mock && data && <p className="banner mock" data-testid="mock-banner">MOCK — kết quả giả lập từ FakeBackend, không phải PaddleOCR.</p>}
 
+      {frame && !editing && <div className="row wrap">
+        <button className="primary" disabled={busy} data-testid="edit-region" onClick={() => setEditing(true)}>{profile === 'hybrid' ? 'Chỉnh khung 4 góc' : 'Chỉnh khung bằng tay'}</button>
+        {data?.roi && <><span>Đã đọc vùng chọn</span><button disabled={busy} onClick={recognizeUpload} data-testid="reset-region">Đọc lại cả ảnh</button></>}
+      </div>}
+      {!editing && shown?.automatic && <div className="previous-auto">
+        <div>Trước khi chỉnh khung · <b>{shown.automatic.data.text || '(trống)'}</b></div>
+        <small>{shown.automatic.data.phien_am}</small>
+        <button type="button" data-testid="restore-auto" disabled={busy}
+          onClick={() => { setResult(shown.automatic); setError('') }}>Khôi phục kết quả tự động</button>
+      </div>}
+      {editing && frame && <RegionEditor frame={frame} data={data} busy={busy}
+        onCancel={() => { setEditing(false); setError('') }} onRead={roi => recognize(frame, roi)} />}
+      {!editing && data?.plaque?.ensemble?.reason === 'insufficient_support' &&
+        <p className="warn">Các mô hình chưa đủ thống nhất. Giữ kết quả Đọc kỹ.</p>}
+      {!editing && !data?.plaque?.hybrid?.selected && ['fallback','no_region'].includes(data?.plaque?.hybrid?.reason) &&
+        <p className="banner mock" role="status">V6 chưa đọc được một dòng hợp lệ. Đang giữ kết quả ban đầu. Hãy chỉnh bốn góc sát dòng cần đọc.</p>}
+      {!editing && data?.plaque?.hybrid && <>
+        <RegionChoices frame={frame} busy={busy} roi={data.roi}
+          regions={(shown.automatic?.data ?? data).plaque.hybrid.regions}
+          onRead={roi => recognize(frame, roi)} />
+        <ModelChoices data={data} busy={busy}
+          onChoose={model => setResult(prev => ({...prev, data: selectReading(prev.original, model)}))} />
+      </>}
+      {!editing && data?.plaque && <PlaqueResult data={data} />}
       <div className="stagewrap">
         <video
           ref={videoRef} playsInline muted autoPlay data-testid="video"
           className={`preview ${live && !frame ? '' : 'hidden'}`}
           style={{ transform: facing === 'user' ? 'scaleX(-1)' : 'none' }}
         />
-        {frame && (
+        {frame && !editing && (
           <ResultView
             frame={frame} data={data} hideNonHan={hideNonHan} showLabels={showLabels} showPinyin={showPinyin}
           />
@@ -356,20 +432,21 @@ export default function App() {
         </p>
       )}
 
-      {data && (
+      {data && !editing && (
         <div className="result" data-testid="result">
           <div className="row wrap">
             <label><input type="checkbox" checked={showLabels} onChange={(e) => setShowLabels(e.target.checked)} /> Hiện nhãn</label>
             <label><input type="checkbox" checked={showPinyin} onChange={(e) => setShowPinyin(e.target.checked)} /> Hiện phiên âm</label>
             <label><input type="checkbox" checked={hideNonHan} onChange={(e) => setHideNonHan(e.target.checked)} /> Ẩn khung không phải chữ Hán</label>
           </div>
-          <p>
+          {!['selected', 'ocr_box', 'voted'].includes(data.plaque?.status) && <p>
             <b>Văn bản:</b> {data.text || '(trống)'}<br />
             <b>Phiên âm:</b> {data.phien_am || '(trống)'}<br />
             <b>Tỷ lệ tra được phiên âm:</b>{' '}
             {typeof data.phien_am_coverage === 'number' ? `${(data.phien_am_coverage * 100).toFixed(0)}%` : 'n/a'}{' '}
             <small>(số chữ Hán tra được trong bảng, không phải độ chính xác)</small>
-          </p>
+          </p>}
+          <Meaning key={data.text} data={data} base={base} />
           <p data-testid="timings">
             <b>Trên server:</b> suy luận {shown.timings.inference_ms ?? '?'} ms · server_ms {shown.timings.server_ms ?? '?'} ms<br />
             <b>Tổng gửi → nhận (request_total_ms):</b> {shown.timings.request_total_ms} ms<br />

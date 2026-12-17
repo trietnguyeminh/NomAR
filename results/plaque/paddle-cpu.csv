@@ -1,0 +1,14 @@
+﻿image,mode,status,label_status,backend,ref,expected,text,reading,chars,tokens,edits,word_edits,base_dict_errors,new_dict_errors,traditional,traditional_edits,method,crop_only,crop_edits,review_count,ms
+tnvnpf-hp-001.jpg,full,full,UNVERIFIED,paddle,神功叵測,thần công phả trắc,神巨测,thần [?] trắc,4,4,3,2,1,0,神巨测,3,full,,,0,7236.1
+tnvnpf-hp-002.jpg,full,full,UNVERIFIED,paddle,善知所勸,thiện tri sở khuyến,善知听劝,thiện tri thính khuyến,4,4,2,1,1,0,善知听劝,2,full,,,0,5898.7
+tnvnpf-hp-003.jpg,full,full,UNVERIFIED,paddle,大雄寶殿,đại hùng bảo điện,大雄寶殿,đại hùng bảo điện,4,4,0,0,0,0,大雄寶殿,0,full,,,0,8736.1
+tnvnpf-hp-004.jpg,full,full,UNVERIFIED,paddle,惡有所懲,ác hữu sở trừng,恶有听懲,ác hữu thính trừng,4,4,2,1,1,0,恶有听懲,2,full,,,0,11976.2
+tnvnpf-hp-005.jpg,full,full,UNVERIFIED,paddle,聖德難量,thánh đức nan lượng,聖福雅量,thánh phúc nhã [?],4,4,2,3,1,0,聖福雅量,2,full,,,0,9129.3
+tnvnpf-hp-006.jpg,full,full,UNVERIFIED,paddle,依正莊嚴,y chính trang nghiêm,依正莊嚴,y chính trang nghiêm,4,4,0,0,0,0,依正莊嚴,0,full,,,0,9445.0
+tnvnpf-hp-007.jpg,full,full,UNVERIFIED,paddle,九葉天香,cửu diệp thiên hương,新日事吉华九景天香水迎来光,tân nhật sự cát hoa cửu cảnh thiên hương thuỷ nghênh lai quang,4,4,10,10,0,0,新日事吉华九景天香水迎来光,10,full,,,0,17057.8
+tnvnpf-hp-008.jpg,full,full,UNVERIFIED,paddle,眾聖中王,chúng thánh trung vương,泉聖中王,tuyền thánh trung vương,4,4,1,1,0,0,泉聖中王,1,full,,,0,6448.6
+tnvnpf-hp-009.jpg,full,full,UNVERIFIED,paddle,光明不絶,quang minh bất tuyệt,光明不,quang minh bất,4,4,1,1,0,0,光明不,1,full,,,0,5745.2
+tnvnpf-hp-010.jpg,full,full,UNVERIFIED,paddle,毓秀鐘英,dục tú chung anh,毓秀鐘英,[?] tú chuông anh,4,4,0,2,2,0,毓秀鐘英,0,full,,,0,15584.5
+tnvnpf-hp-011.jpg,full,full,UNVERIFIED,paddle,嶽瀆林泉,nhạc độc lâm tuyền,嵌清林泉,[?] thanh lâm tuyền,4,4,2,2,2,0,嵌清林泉,2,full,,,0,18794.4
+tnvnpf-hp-012.jpg,full,full,UNVERIFIED,paddle,幽而顯,u nhi hiển,成家表秋幽而,thành gia biểu thu [?] [?],3,3,5,6,2,0,成家表秋幽而,5,full,,,0,29478.1
+tnvnpf-ct-004.jpg,full,full,UNVERIFIED,paddle,最靈聖殿,tối linh thánh điện,最雪星殿,tối [?] tinh điện,4,4,2,2,0,0,最雪星殿,2,full,,,0,73205.3

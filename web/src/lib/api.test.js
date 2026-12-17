@@ -95,3 +95,23 @@ test('postFrame: người dùng hủy -> báo đã hủy', async () => {
   user.abort()
   await assert.rejects(p, (e) => /hủy/.test(e.userMessage))
 })
+
+test('Chọn chế độ hoành phi và phát hiện server cũ bỏ qua chế độ', async () => {
+  assert.equal(ocrUrl('http://x/', 'phai_sang_trai', 'precision'), 'http://x/ocr?huong=phai_sang_trai&mode=precision')
+  await assert.rejects(
+    postFrame({ base: 'http://x', huong: 'phai_sang_trai', mode: 'plaque', blob: new Blob(['png'], {type:'image/png'}),
+      fetchImpl: async () => ({ok:true, json: async () => okBody}) }),
+    e => e.userMessage?.includes('chưa hỗ trợ'),
+  )
+})
+
+test('manual region requires confirmation from the server', async () => {
+  const roi = [4, 7, 92, 31]
+  const req = { base: 'http://x', huong: 'phai_sang_trai', blob: new Blob(), roi }
+  const fetchImpl = async url => {
+    assert.equal(new URL(url).searchParams.get('roi'), roi.join(','))
+    return Response.json({ ...okBody, roi })
+  }
+  await postFrame({ ...req, fetchImpl })
+  await assert.rejects(postFrame({ ...req, fetchImpl: async () => Response.json(okBody) }), /unsupported roi/)
+})
