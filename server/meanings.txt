@@ -1,0 +1,56 @@
+# Các dạng chữ cách nhau bằng dấu cách | loại | nghĩa tiếng Việt tham khảo
+飲水思源 饮水思源|phrase|Uống nước nhớ nguồn.
+飲河思源 饮河思源|phrase|Uống nước sông, nhớ đến nguồn.
+法輪常轉 法轮常转|phrase|Bánh xe Chánh pháp luôn chuyển, giáo pháp được truyền mãi.
+佛日增輝 佛日增辉|phrase|Ánh sáng của Phật pháp ngày càng rạng rỡ.
+佛光普照|phrase|Ánh sáng của Đức Phật soi khắp muôn nơi.
+智慧弘深|phrase|Trí tuệ rộng lớn và sâu xa.
+慈悲無量 慈悲无量|phrase|Lòng từ bi vô hạn.
+法華海會 法华海会|phrase|Hội chúng đông đảo như biển cùng nghe kinh Pháp Hoa.
+天人師 天人师|phrase|Bậc thầy của chư thiên và loài người.
+聖躬萬歲 圣躬万岁 聖躬萬岁|phrase|Kính chúc nhà vua muôn tuổi.
+祖印重光|phrase|Dấu ấn truyền pháp của chư Tổ lại tỏa sáng.
+萬德慈容 万德慈容|phrase|Dung mạo từ bi hội đủ muôn đức.
+無上法王 无上法王|phrase|Bậc tối cao trong giáo pháp, một tôn hiệu của Đức Phật.
+南無佛陀耶 南无佛陀耶|phrase|Xin kính lễ Đức Phật.
+戒定慧|phrase|Giữ giới, an định tâm và phát triển trí tuệ.
+國泰民康 国泰民康|phrase|Đất nước yên bình, người dân khỏe mạnh.
+國泰民安 国泰民安|phrase|Nước thịnh, dân an.
+父道生成|phrase|Công cha sinh thành, dưỡng dục.
+豎窮橫遍 竖穷横遍 豎窮横遍|phrase|Theo chiều dọc thì cùng tận, theo chiều ngang thì khắp mọi nơi.
+梵宇輝煌 梵宇辉煌|phrase|Ngôi chùa rực rỡ, huy hoàng.
+本固枝榮 本固枝荣|phrase|Gốc vững thì cành tươi tốt.
+風調雨順 风调雨顺|phrase|Mưa thuận gió hòa.
+萬事如意 万事如意|phrase|Mọi việc đều như ý.
+福如東海 福如东海|phrase|Phúc lớn như biển Đông.
+壽比南山 寿比南山|phrase|Sống lâu như núi Nam.
+德流芳|phrase|Đức tốt để tiếng thơm.
+光宗耀祖|phrase|Làm rạng danh tổ tiên.
+仁義禮智信 仁义礼智信|phrase|Lòng nhân, điều nghĩa, lễ phép, trí tuệ và chữ tín.
+大雄寶殿 大雄宝殿 大雄寳殿 大雄殿|hall|Chính điện thờ Phật. Đại Hùng là tôn hiệu của Đức Phật.
+玉皇殿|hall|Điện thờ Ngọc Hoàng.
+關聖殿 关圣殿|hall|Điện thờ Quan Thánh (Quan Công).
+世尊寶殿 世尊宝殿|hall|Điện thờ Đức Thế Tôn.
+圓覺門 圆觉门|name|Cổng Viên Giác
+彌勒寺 弥勒寺|name|Chùa Di Lặc
+寶陀寺 宝陀寺|name|Chùa Bảo Đà (Bửu Đà)
+萬德寺 万德寺|name|Chùa Vạn Đức
+國恩啟祥寺 国恩启祥寺|name|Chùa Quốc Ân Khải Tường
+萬福寺 万福寺|name|Chùa Vạn Phúc (Vạn Phước)
+珠林寺|name|Chùa Châu Lâm
+覺世寺 觉世寺|name|Chùa Giác Thế
+國恩寺 国恩寺|name|Chùa Quốc Ân
+聖緣寺 圣缘寺|name|Chùa Thánh Duyên
+明善古寺|name|Chùa cổ Minh Thiện
+天福寺|name|Chùa Thiên Phúc
+鎮國古寺 镇国古寺|name|Chùa cổ Trấn Quốc
+靈鷲古寺 灵鹫古寺|name|Chùa cổ Linh Thứu
+華嚴寺 华严寺|name|Chùa Hoa Nghiêm (Huê Nghiêm)
+圓覺寺 圆觉寺|name|Chùa Viên Giác
+十塔彌陀寺 十塔弥陀寺|name|Chùa Thập Tháp Di Đà
+祖庭寶盛 祖庭宝盛|name|Tổ đình Bảo Thạnh (Bửu Thạnh)
+平泰亭|name|Đình Bình Thái (Bình Thới)
+富盛亭|name|Đình Phú Thạnh
+佛學尼院妙德 佛学尼院妙德|name|Ni viện Phật học Diệu Đức
+敕賜博愛寺 敕赐博爱寺|name|Chùa Bác Ái được vua ban sắc
+勅賜天平寺 勅赐天平寺 敕賜天平寺 敕赐天平寺|name|Chùa Thiên Bình được vua ban sắc

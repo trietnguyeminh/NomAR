@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import ResultView from './ResultView.jsx'
 import LiveAR from './LiveAR.jsx'
+import Meaning from './Meaning.jsx'
 import { HUONG_OPTIONS, fetchJson, normalizeBase, postFrame } from './lib/api.js'
 import {
   cameraSupport, captureFrame, explainCameraError, frameFromFile, startStream, stopStream,
@@ -370,6 +371,7 @@ export default function App() {
             {typeof data.phien_am_coverage === 'number' ? `${(data.phien_am_coverage * 100).toFixed(0)}%` : 'n/a'}{' '}
             <small>(số chữ Hán tra được trong bảng, không phải độ chính xác)</small>
           </p>
+          <Meaning key={data.text} data={data} base={base} />
           <p data-testid="timings">
             <b>Trên server:</b> suy luận {shown.timings.inference_ms ?? '?'} ms · server_ms {shown.timings.server_ms ?? '?'} ms<br />
             <b>Tổng gửi → nhận (request_total_ms):</b> {shown.timings.request_total_ms} ms<br />

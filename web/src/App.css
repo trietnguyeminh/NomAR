@@ -1,3 +1,6 @@
+.meaning { background: #edf7f2; color: #16483b; padding: 14px; border-left: 4px solid #12765a; margin: 12px 0; overflow-wrap: anywhere; }
+.meaning p { margin: 6px 0; font-size: 17px; }
+.meaning summary { margin: 10px 0; cursor: pointer; }
 body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #fafafa; }
 .app { max-width: 960px; margin: 0 auto; padding: 16px; }
 h2 { margin: 0 0 4px; }

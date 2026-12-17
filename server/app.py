@@ -22,6 +22,7 @@ from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps
 
+from .meaning import lookup
 from .ocr_backend import create_backend
 from .ordering import HUONG_HOP_LE, sap_thu_tu
 from .phien_am_service import PhienAmService, load_overrides, load_table
@@ -72,6 +73,10 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
             }
         return cache["info"]
 
+    @app.get("/meaning")
+    def meaning(text: str = Query(..., min_length=1, max_length=128)):
+        return {"meaning": lookup(text)}
+
     @app.post("/ocr")
     def ocr(file: UploadFile = File(...), huong: str = Query("phai_sang_trai")):
         t_start = time.perf_counter()
@@ -107,11 +112,13 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
         boxes, text = sap_thu_tu(raw_boxes, huong)
         for b in boxes:
             b["points"] = [[round(x, 1), round(y, 1)] for x, y in b["points"]]
+            b["meaning"] = lookup(b["doc_text"])
             b["phien_am"], b["phien_am_coverage"] = phien_am(b["doc_text"])
         pa, coverage = phien_am(text)
         return {
             "boxes": boxes,
             "text": text,
+            "meaning": lookup(text) if len(boxes) == 1 else None,
             "phien_am": pa,
             "phien_am_coverage": coverage,
             "huong": huong,

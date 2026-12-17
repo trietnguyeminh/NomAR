@@ -76,6 +76,7 @@ def test_ocr_noi_dung_fake(client):
     d = post(client, jpeg()).json()
     han = next(b for b in d["boxes"] if b["la_han"])
     assert han["doc_text"] == "饮河思源" and han["text"] == "源思河饮"
+    assert d["meaning"] is None and han["meaning"]["headword"] == "飲河思源"
     assert han["phien_am"] == "ẩm hà tư nguồn" and han["phien_am_coverage"] == 1.0
     latin = [b for b in d["boxes"] if not b["la_han"]]
     assert {b["doc_text"] for b in latin} == {"NOMAR-FAKE", "2026"}
