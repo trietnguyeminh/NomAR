@@ -44,3 +44,17 @@ def test_api_profiles_and_legacy_contract():
     assert post().json()["profile"]=="baseline"
     assert post("missing").status_code==422
     assert post("book","trai_sang_phai").status_code==422
+
+
+def test_launcher_book_default_does_not_remove_baseline(monkeypatch):
+    monkeypatch.setenv("NOMAR_DEFAULT_PROFILE", "book")
+    client = TestClient(create_app(FakeBackend()))
+    im = io.BytesIO()
+    Image.new("RGB", (160,100), "white").save(im, "PNG")
+    def send(params):
+        return client.post("/ocr", params=params, files={"file": ("a.png", im.getvalue(), "image/png")})
+    assert client.get("/info").json()["default_profile"] == "book"
+    assert send({}).json()["profile"] == "book"
+    assert send({"profile":"baseline"}).json()["profile"] == "baseline"
+    assert send({"profile":"plaque"}).json()["profile"] == "plaque"
+    assert send({"huong":"trai_sang_phai"}).status_code == 422
