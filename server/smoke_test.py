@@ -19,6 +19,7 @@ from PIL import Image, ImageOps
 
 from .ocr_backend import create_backend
 from .ordering import sap_thu_tu
+from .research_profiles import order_for_backend
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -40,7 +41,7 @@ def run(image_path, runs=3):
         t0 = time.perf_counter()
         boxes = backend.predict(bgr)
         timings.append(round((time.perf_counter() - t0) * 1000, 1))
-    ordered, text = sap_thu_tu(boxes)
+    ordered, text, order_reason = order_for_backend(boxes, "phai_sang_trai", backend, sap_thu_tu)
     info = backend.info()
     inside = all(0 <= x <= img.width and 0 <= y <= img.height for b in boxes for x, y in b["points"])
     if backend.mock:
@@ -64,6 +65,7 @@ def run(image_path, runs=3):
         "all_points_inside_image": inside,
         "raw_texts": [b["text"] for b in boxes],
         "reading_order_text": text,
+        "order_reason": order_reason,
         "info": info,
     }
 
