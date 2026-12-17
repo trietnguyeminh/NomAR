@@ -97,3 +97,10 @@ Nguồn Unihan `kVietnamese`, lấy **âm đầu tiên**; giản thể→phồn 
 ## Đồng thời
 
 Mỗi process serialize `backend.predict` bằng một `threading.Lock`. Không có bảo đảm gì giữa nhiều process/worker; chạy một worker.
+
+
+## Phần mở rộng EXP-09 (launcher)
+- NOMAR_DEFAULT_PROFILE: baseline (mặc định khi không đặt biến), plaque hoặc book. Launcher đặt book.
+- POST /ocr thêm query profile=baseline|plaque|book; book chỉ hỗ trợ huong=phai_sang_trai. Khi không truyền profile, dùng default_profile. Client mới luôn gửi profile tường minh; Live AR gửi baseline.
+- /info báo profiles, default_profile và thông tin thiết bị/mô hình của backend mặc định. /ocr thêm profile, models, actual_device, order_reason để xác minh backend thực hiện mỗi yêu cầu. Các trường và hệ tọa độ cũ giữ nguyên.
+- server.launcher_web phục vụ web/dist cùng origin với API; không thay đổi server.app dùng riêng.
