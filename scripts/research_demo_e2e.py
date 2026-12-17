@@ -9,6 +9,7 @@ p.add_argument("--web",default="http://127.0.0.1:4173")
 p.add_argument("--api",default="http://127.0.0.1:8000")
 p.add_argument("--out",default="demo-evidence")
 p.add_argument("--real",action="store_true")
+p.add_argument("--expect-default-book",action="store_true")
 p.add_argument("--browser-path",default=None)
 p.add_argument("--book",default="data/test-set/imgs/DVSKTT_ban_tuc_XIX_23a.jpg")
 a=p.parse_args()
@@ -18,6 +19,10 @@ with sync_playwright() as pw:
     page=browser.new_page(accept_downloads=True,viewport={"width":1440,"height":1000})
     page.set_default_timeout(180000)
     page.goto(a.web)
+    if a.expect_default_book:
+        expect(page.get_by_test_id('api-url')).to_have_value(a.api)
+        expect(page.get_by_test_id('ocr-profile')).to_have_value('book')
+        assert page.request.get(a.api+'/info').json()['default_profile']=='book'
     page.get_by_test_id("api-url").fill(a.api)
     page.get_by_test_id("check-server").click()
     expect(page.get_by_test_id("server-info")).to_be_visible()
