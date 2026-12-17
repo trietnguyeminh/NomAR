@@ -1,6 +1,6 @@
 # NomAR
 
-OCR Hán–Nôm theo hướng **Augmented Reality (snapshot)**: chụp một khung hình từ camera (hoặc tải ảnh) → PaddleOCR PP-OCRv5 → sắp thứ tự đọc → phiên âm Hán–Việt → vẽ polygon/chữ/phiên âm lên **đúng khung hình đã chụp**.
+OCR Hán–Nôm theo hướng **Augmented Reality (snapshot)**: chụp một khung hình từ camera (hoặc tải ảnh) → PaddleOCR (V5 đối chứng hoặc V6) → sắp thứ tự đọc → phiên âm Hán–Việt → vẽ polygon/chữ/phiên âm lên **đúng khung hình đã chụp**.
 Đây không phải theo dõi thời gian thực liên tục. Trạng thái bằng chứng: xem [`results/SUMMARY.md`](results/SUMMARY.md) (GPU và camera thật hiện **chưa được xác minh**).
 
 ```mermaid
@@ -8,7 +8,7 @@ flowchart LR
   Cam[Camera / ảnh tải lên<br/>web React] -- frame JPEG --> API[FastAPI /ocr]
   API --> B{Backend}
   B -- fake --> F[FakeBackend MOCK]
-  B -- paddle --> P[PaddleOCR PP-OCRv5<br/>gpu:0 hoặc cpu]
+  B -- paddle --> P[PaddleOCR V5 / V6<br/>gpu:0 hoặc cpu]
   F & P --> O[sắp thứ tự đọc] --> H[phiên âm Unihan]
   H -- JSON + image_width/height --> Cam
   Cam -- vẽ SVG trên frame đã chụp --> UI[overlay khớp frame]
@@ -24,8 +24,8 @@ cd web && npm install && npm run dev                             # mở http://l
 ```
 FakeBackend trả kết quả cố định, được gắn nhãn **MOCK** ở `/info`, `/ocr` và trên giao diện.
 
-## Chạy PaddleBackend trên GPU (Colab/Kaggle)
-Mở `server/colab_launcher.ipynb` trên runtime GPU NVIDIA, làm theo [`docs/R1_GPU_CHECKLIST.md`](docs/R1_GPU_CHECKLIST.md). `NOMAR_DEVICE=gpu:0` mặc định và **không tự fallback CPU**; muốn CPU phải đặt `NOMAR_DEVICE=cpu` (gắn `CPU_FALLBACK`).
+## Chạy ứng dụng EXP-09 trên GPU (Colab/Kaggle)
+Mở [server/colab_launcher.ipynb](server/colab_launcher.ipynb), bật GPU NVIDIA và Internet rồi Run All trong phiên tương tác. Notebook tải đúng commit triển khai, dựng Unihan, build React, khởi động FastAPI, kiểm tra OCR thật qua HTTP và mở URL HTTPS chứa cả web lẫn API. Không cần Add Input hay chạy frontend riêng. Mặc định sách cổ = V6 Medium + gom cột EXP-09; chọn Hoành phi = V6 Small; V5 Server vẫn là đối chứng. Một worker trên một GPU; không tự fallback CPU. Benchmark dev60 chạy qua API, không dùng 70 trang giữ riêng. Xem [hướng dẫn launcher](docs/RESEARCH-DEMO.md). URL tunnel tạm thời không đưa vào Git. Save Version kết thúc sẽ dừng dịch vụ; dùng phiên tương tác để demo.
 
 ## Camera
 Chỉ chạy ở secure context (`localhost` hoặc HTTPS). Kiểm tra trên thiết bị thật theo [`docs/R2_CAMERA_CHECKLIST.md`](docs/R2_CAMERA_CHECKLIST.md).
