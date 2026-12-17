@@ -1,5 +1,8 @@
 # DEMO_RUNBOOK — quy trình trình diễn (bản cuối, 14/12/2026)
 
+> **Launcher EXP-09:** `server/colab_launcher.ipynb` hiện khởi động toàn bộ web + API cùng một địa chỉ HTTPS, dựng Unihan và mặc định `book` (V6 Medium + EXP-09). `plaque` chọn V6 Small; `baseline` chọn V5 Server. Live AR vẫn gọi baseline tường minh. Xem [hướng dẫn mới](RESEARCH-DEMO.md) thay cho các số cell/cấu hình launcher cũ bên dưới.
+
+
 Mục tiêu: trình diễn ổn định trên GPU thật, với phương án dự phòng rõ ràng. FakeBackend chỉ dùng để minh họa giao diện, luôn gắn nhãn MOCK và không được trình bày là bằng chứng OCR.
 
 ## 0. Trước buổi trình diễn (30 phút)
