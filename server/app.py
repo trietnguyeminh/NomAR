@@ -45,7 +45,16 @@ def _default_phien_am():
 
 
 def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=None, cors_origins=None):
-    backend = backend or create_backend()
+    default_profile = os.environ.get("NOMAR_DEFAULT_PROFILE", "baseline")
+    if default_profile not in PROFILES:
+        raise ValueError("NOMAR_DEFAULT_PROFILE không hợp lệ")
+    if backend is None and os.environ.get("NOMAR_OCR_BACKEND", "fake").lower() == "paddle" and default_profile != "baseline":
+        det, rec = PROFILES[default_profile]
+        backend = PaddleBackend(device=os.environ.get("NOMAR_DEVICE", "gpu:0"), model_det=det, model_rec=rec)
+    else:
+        backend = backend or create_backend()
+    if default_profile != "baseline" and not isinstance(backend, PaddleBackend) and not backend.mock:
+        raise ValueError("Backend tùy chỉnh chỉ hỗ trợ baseline")
     phien_am = phien_am or _default_phien_am()
     max_upload_bytes = max_upload_bytes or int(float(os.environ.get("NOMAR_MAX_UPLOAD_MB", "10")) * 1024 * 1024)
     max_pixels = max_pixels or int(os.environ.get("NOMAR_MAX_PIXELS", "40000000"))
@@ -57,7 +66,7 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
     lock = threading.Lock()
     cache = {}
     # Each requested model is loaded once, under the existing inference lock.
-    profile_backends = {"baseline": backend}
+    profile_backends = {default_profile: backend}
     available_profiles = list(PROFILES) if isinstance(backend, PaddleBackend) or backend.mock else ["baseline"]
 
     @app.get("/health")
@@ -70,7 +79,7 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
             cache["info"] = {
                 "api_version": API_VERSION,
                 "profiles": available_profiles,
-                "default_profile": "baseline",
+                "default_profile": default_profile,
                 **backend.info(),
                 "phien_am": phien_am.info(),
                 "limits": {"max_upload_bytes": max_upload_bytes, "max_pixels": max_pixels},
@@ -80,7 +89,7 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
 
     @app.post("/ocr")
     def ocr(file: UploadFile = File(...), huong: str = Query("phai_sang_trai"),
-            profile: str = Query("baseline")):
+            profile: str = Query(default_profile)):
         t_start = time.perf_counter()
         if huong not in HUONG_HOP_LE:
             raise HTTPException(422, f"huong phải là một trong {list(HUONG_HOP_LE)}")
@@ -148,6 +157,7 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
             "backend": active.name,
             "mock": active.mock,
             "profile": profile,
+            "actual_device": getattr(active, "actual_device", "none (mock)" if active.mock else "unverified"),
             "models": None if not isinstance(active, PaddleBackend) else {"detection": active.options["text_detection_model_name"],
                                                  "recognition": active.options["text_recognition_model_name"]},
             "order_reason": order_reason,
