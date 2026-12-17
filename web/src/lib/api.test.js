@@ -6,7 +6,7 @@ const okBody = { boxes: [], text: '', server_ms: 100.5, inference_ms: 90, image_
 
 test('normalizeBase / ocrUrl', () => {
   assert.equal(normalizeBase(' https://a.trycloudflare.com/// '), 'https://a.trycloudflare.com')
-  assert.equal(ocrUrl('http://x/', 'phai_sang_trai'), 'http://x/ocr?huong=phai_sang_trai')
+  assert.equal(ocrUrl('http://x/', 'phai_sang_trai'), 'http://x/ocr?huong=phai_sang_trai&profile=baseline')
 })
 
 test('computeTimings: client_overhead_ms = request_total_ms - server_ms (không gọi là network)', () => {
@@ -44,7 +44,7 @@ test('postFrame gửi đúng blob lên đúng URL và trả timings', async () =
   }
   const ticks = [1000, 1300]
   const r = await postFrame({ base: 'http://h:8000/', huong: 'trai_sang_phai', blob, fetchImpl, now: () => ticks.shift() })
-  assert.equal(seen.url, 'http://h:8000/ocr?huong=trai_sang_phai')
+  assert.equal(seen.url, 'http://h:8000/ocr?huong=trai_sang_phai&profile=baseline')
   assert.equal(seen.init.method, 'POST')
   const sent = seen.init.body.get('file')
   assert.equal(sent.size, 3)                       // đúng blob đã chụp
@@ -94,4 +94,11 @@ test('postFrame: người dùng hủy -> báo đã hủy', async () => {
   const p = postFrame({ base: 'http://h', huong: 'phai_sang_trai', blob: new Blob(['x']), fetchImpl, signal: user.signal })
   user.abort()
   await assert.rejects(p, (e) => /hủy/.test(e.userMessage))
+})
+
+
+test('baseline remains explicit and rejects wrong profile', async () => {
+  assert.equal(ocrUrl('http://x', 'phai_sang_trai', 'book'), 'http://x/ocr?huong=phai_sang_trai&profile=book')
+  const fetchImpl = async () => new Response(JSON.stringify({ ...okBody, profile: 'book' }), { status: 200 })
+  await assert.rejects(postFrame({ base: 'http://h', huong: 'phai_sang_trai', profile: 'baseline', blob: new Blob(['x']), fetchImpl }), e => /chế độ OCR/.test(e.userMessage))
 })
