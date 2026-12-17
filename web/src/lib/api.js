@@ -10,7 +10,7 @@ export function normalizeBase(url) {
 }
 
 export function ocrUrl(base, huong, profile = 'baseline') {
-  const suffix = profile === 'baseline' ? '' : `&profile=${encodeURIComponent(profile)}`
+  const suffix = `&profile=${encodeURIComponent(profile)}`
   return `${normalizeBase(base)}/ocr?huong=${encodeURIComponent(huong)}${suffix}`
 }
 
@@ -87,7 +87,7 @@ export async function postFrame({ base, huong, profile = 'baseline', blob, signa
       err.userMessage = 'Phản hồi của server không đúng định dạng (thiếu "boxes").'
       throw err
     }
-    if (profile !== 'baseline' && data.profile !== profile) {
+    if ((data.profile != null && data.profile !== profile) || (profile !== 'baseline' && data.profile == null)) {
       const err = new Error('profile mismatch')
       err.userMessage = 'Server chưa xác nhận chế độ OCR được chọn.'
       throw err
