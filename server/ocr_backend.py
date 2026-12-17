@@ -17,6 +17,10 @@ import numpy as np
 
 MODEL_DET = "PP-OCRv5_server_det"
 MODEL_REC = "PP-OCRv5_server_rec"
+OCR_PROFILES = {
+    "baseline": (MODEL_DET, MODEL_REC),
+    "exp09": ("PP-OCRv6_medium_det", "PP-OCRv6_medium_rec"),
+}
 
 
 class OcrBackend:
@@ -104,7 +108,7 @@ class PaddleBackend(OcrBackend):
     """
     name = "paddle"
 
-    def __init__(self, device=None, enable_mkldnn=False):
+    def __init__(self, device=None, enable_mkldnn=False, ocr_profile="baseline"):
         import paddle  # noqa: WPS433 — nhập muộn để FakeBackend/test không cần Paddle
         import paddleocr
         from paddleocr import PaddleOCR
@@ -123,9 +127,13 @@ class PaddleBackend(OcrBackend):
                 "để chạy CPU_FALLBACK có chủ ý."
             )
         self.enable_mkldnn = None if is_gpu else enable_mkldnn
+        if ocr_profile not in OCR_PROFILES:
+            raise ValueError(f"Invalid OCR profile: {ocr_profile}")
+        self.ocr_profile = ocr_profile
+        det, rec = OCR_PROFILES[ocr_profile]
         self.options = dict(
-            text_detection_model_name=MODEL_DET,
-            text_recognition_model_name=MODEL_REC,
+            text_detection_model_name=det,
+            text_recognition_model_name=rec,
             use_doc_orientation_classify=False,
             use_doc_unwarping=False,
             use_textline_orientation=False,
@@ -215,7 +223,9 @@ class PaddleBackend(OcrBackend):
             "paddle_version": paddle.__version__,
             "paddleocr_version": self._paddleocr.__version__,
             "python_version": platform.python_version(),
-            "models": {"detection": MODEL_DET, "recognition": MODEL_REC},
+            "ocr_profile": self.ocr_profile,
+            "models": {"detection": self.options["text_detection_model_name"],
+                       "recognition": self.options["text_recognition_model_name"]},
             "options": self.options,
             "enable_mkldnn": self.enable_mkldnn,
             "init_ms": self.init_ms,
@@ -229,5 +239,6 @@ def create_backend(env=None):
     if kind == "fake":
         return FakeBackend()
     if kind == "paddle":
-        return PaddleBackend(device=env.get("NOMAR_DEVICE", "gpu:0"))
+        return PaddleBackend(device=env.get("NOMAR_DEVICE", "gpu:0"),
+                             ocr_profile=env.get("NOMAR_OCR_PROFILE", "baseline"))
     raise ValueError(f"NOMAR_OCR_BACKEND không hợp lệ: {kind!r} (dùng 'fake' hoặc 'paddle')")
