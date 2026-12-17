@@ -24,6 +24,7 @@ from PIL import Image, ImageOps
 
 from .ocr_backend import create_backend
 from .ordering import HUONG_HOP_LE, sap_thu_tu
+from .research_profiles import order_for_backend
 from .phien_am_service import PhienAmService, load_overrides, load_table
 
 API_VERSION = "1"
@@ -104,7 +105,7 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
             log.exception("Backend OCR lỗi")
             raise HTTPException(500, "Lỗi backend OCR") from None
 
-        boxes, text = sap_thu_tu(raw_boxes, huong)
+        boxes, text, order_reason = order_for_backend(raw_boxes, huong, backend, sap_thu_tu)
         for b in boxes:
             b["points"] = [[round(x, 1), round(y, 1)] for x, y in b["points"]]
             b["phien_am"], b["phien_am_coverage"] = phien_am(b["doc_text"])
@@ -124,6 +125,8 @@ def create_app(backend=None, phien_am=None, max_upload_bytes=None, max_pixels=No
             "time_unit": "ms",
             "backend": backend.name,
             "mock": backend.mock,
+            "ocr_profile": getattr(backend, "ocr_profile", "baseline"),
+            "order_reason": order_reason,
         }
 
     return app
