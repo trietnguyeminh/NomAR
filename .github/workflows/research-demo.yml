@@ -1,7 +1,7 @@
 name: Research demo E2E
 on:
   push:
-    branches: [research/ocr-v6-exp09-demo]
+    branches: [research/ocr-v6-exp09-demo, research/exp09-app-launcher]
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,20 +40,16 @@ jobs:
           npm ci
           npm test
           npm run lint
-          npm run build
-      - name: Start web
-        working-directory: web
-        run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/nomar-web.log 2>&1 &
+          VITE_NOMAR_SAME_ORIGIN=1 VITE_NOMAR_DEFAULT_PROFILE=book npm run build
       - name: Browser demo using MOCK
         run: |
           set -e
-          NOMAR_OCR_BACKEND=fake python -m uvicorn server.app:app --host 127.0.0.1 --port 8000 > /tmp/nomar-mock.log 2>&1 &
+          NOMAR_DEFAULT_PROFILE=book NOMAR_OCR_BACKEND=fake python -m uvicorn server.launcher_web:app --host 127.0.0.1 --port 8000 > /tmp/nomar-mock.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
           curl -fs http://127.0.0.1:8000/info
-          python scripts/research_demo_e2e.py --out demo-evidence/mock
+          python scripts/research_demo_e2e.py --web http://127.0.0.1:8000 --expect-default-book --out demo-evidence/mock
       - name: Install official CPU OCR runtime
         run: |
           python -m pip install paddlepaddle==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
@@ -61,7 +57,7 @@ jobs:
       - name: Browser demo using real OCR (CPU)
         run: |
           set -e
-          NOMAR_OCR_BACKEND=paddle NOMAR_DEVICE=cpu python -m uvicorn server.app:app --host 127.0.0.1 --port 8000 > /tmp/nomar-real.log 2>&1 &
+          NOMAR_DEFAULT_PROFILE=book NOMAR_OCR_BACKEND=paddle NOMAR_DEVICE=cpu python -m uvicorn server.launcher_web:app --host 127.0.0.1 --port 8000 > /tmp/nomar-real.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 300); do
@@ -70,7 +66,7 @@ jobs:
             sleep 2
           done
           curl -fs http://127.0.0.1:8000/info
-          python scripts/research_demo_e2e.py --real --out demo-evidence/real
+          python scripts/research_demo_e2e.py --web http://127.0.0.1:8000 --expect-default-book --real --out demo-evidence/real
       - name: Save evidence
         if: always()
         run: |
