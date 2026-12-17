@@ -1,5 +1,8 @@
 # R1 — Checklist chạy GPU (người phụ trách, ~15–25 phút)
 
+> **Launcher EXP-09:** `server/colab_launcher.ipynb` hiện khởi động toàn bộ web + API cùng một địa chỉ HTTPS, dựng Unihan và mặc định `book` (V6 Medium + EXP-09). `plaque` chọn V6 Small; `baseline` chọn V5 Server. Live AR vẫn gọi baseline tường minh. Xem [hướng dẫn mới](RESEARCH-DEMO.md) thay cho các số cell/cấu hình launcher cũ bên dưới.
+
+
 Mục tiêu: có **log suy luận OCR thật trên GPU NVIDIA** cho PaddleBackend. Agent không có GPU NVIDIA trên máy local
 (chỉ Intel Arc), nên bước này cần bạn.
 
